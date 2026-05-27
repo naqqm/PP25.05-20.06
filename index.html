@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цитрус — Автоматизация 1С, Налоги, Кадры</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <img src="img/logo2.png" alt="" class="logo"><a href="index.php">
+            <nav class="nav-menu">
+                <a href="#1c" class="nav-link">1С:Франчайзи</a>
+                <a href="#tax" class="nav-link">Налоговая консультация</a>
+                <a href="HR.html" class="nav-link">Кадровый учет</a>
+            </nav>
+            <div class="header-cta">
+                <a href="login.php" class="btn btn-header">Авторизация</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="container hero-content">
+            <span class="hero-badge">Официальный партнер Фирмы «1С»</span>
+            <h1 class="hero-title">Консалтинг, автоматизация <span>1С</span> и кадры в единой экосистеме</h1>
+            <p class="hero-subtitle">Закрываем главные потребности бизнеса: от корректного учета и настройки ПО до подбора сильной команды.</p>
+            <a href="#contact" class="btn btn-hero">Связаться со специалистом</a>
+        </div>
+    </section>
+
+    <section id="1c" class="section bg-white">
+        <div class="container">
+           <center><span class="section-tag tag-red">01. Автоматизация</span>
+            <h2 class="section-title">Внедрение и доработка 1С</h2></center>
+            
+            <div class="grid-3">
+                <div class="card-1c">
+                    <div class="card-icon">1С</div>
+                    <h3 class="card-title">Сопровождение (ИТС)</h3>
+                    <p class="card-desc">Обновление конфигураций, отчетности, исправление ошибок и поддержка пользователей 24/7.</p>
+                </div>
+                <div class="card-1c">
+                    <div class="card-icon">PRO</div>
+                    <h3 class="card-title">Крупные внедрения</h3>
+                    <p class="card-desc">Перенос данных из зарубежных ERP, проектирование архитектуры под требования корпораций.</p>
+                </div>
+                <div class="card-1c">
+                    <div class="card-icon">CRM</div>
+                    <h3 class="card-title">Интеграции</h3>
+                    <p class="card-desc">Свяжем 1С с вашим сайтом, маркетплейсами, CRM-системами и клиент-банками.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tax" class="section bg-dark">
+        <div class="container grid-2">
+            <div>
+                <span class="section-tag tag-yellow">02. Безопасность</span>
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">Налоговый консалтинг и аудит</h2>
+                <p class="tax-text">Защищаем бизнес от налоговых рисков. Проверяем корректность ведения учета перед сдачей отчетности в ФНС и находим законные способы оптимизации.</p>
+                <div class="tax-quote">«Качественный код в 1С бесполезен, если сама методология налогового учета нарушает законодательство. Мы объединяем эти сферы».</div>
+            </div>
+            
+            <div class="task-box">
+                <h3 class="task-box-title">Решаемые задачи:</h3>
+                <ul class="task-list">
+                    <li class="task-item"><span class="bullet-red"></span> Подготовка к камеральным и выездным проверкам</li>
+                    <li class="task-item"><span class="bullet-red"></span> Экспресс-аудит текущей базы 1С на налоговые риски</li>
+                    <li class="task-item"><span class="bullet-red"></span> Разработка учетной политики организации</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="hr" class="section bg-white">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 4rem;">
+                <span class="section-tag tag-blue">03. Команда</span>
+                <h2 class="section-title" style="margin-bottom: 0; margin-top: 0.5rem;">Подбор экспертов в области финансов и IT</h2>
+            </div>
+            
+            <div class="grid-2">
+                <div class="card-hr">
+                    <div class="hr-check">✓</div>
+                    <div>
+                        <h3 class="hr-title">Финансовые кадры</h3>
+                        <p class="hr-desc">Подбираем главных бухгалтеров, финансовых директоров и аналитиков со знанием специфики 1С:ERP.</p>
+                    </div>
+                </div>
+                <div class="card-hr">
+                    <div class="hr-check">✓</div>
+                    <div>
+                        <h3 class="hr-title">IT-специалисты</h3>
+                        <p class="hr-desc">Поиск и хантинг штатных разработчиков 1С, системных аналитиков и администраторов баз данных.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="contact" id="contact">
+                <h2 class="section-title" style="margin-bottom: 1.5rem;">Связаться с нами</h2>
+            <form class="form-box" action="handler.php?source=login_page_footer" method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Ваше имя</label>
+                        <input type="text" name="username" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Телефон для связи</label>
+                        <input type="tel" name="phone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Получить консультацию</button>
+                </form>
+        </div>
+    </section>
+
+ <footer id="contact" class="footer">
+    <div class="container footer-inner">
+        
+        <center><div>
+            <img src="img/logo.webp" alt="" class="logo"><a href="index.php"></a>
+            <p class="footer-desc">Официальный партнер Фирмы «1С». Экспертный аудит и автоматизация.</p>
+            <div class="copyright">© 2026 ООО «Цитрус». Все права защищены.</div>
+            <div class="contact-phone">+7 (495) 000-00-00</div>
+            <a href="mailto:info@citrus-audit.ru" class="contact-email">info@citrus-audit.ru</a>
+        </div></center>
+
+    </div>
+</footer>
+
+</body>
+</html>
