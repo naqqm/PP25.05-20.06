@@ -107,31 +107,110 @@
         </div>
     </section>
 
-    <footer id="contact" class="footer">
-        <div class="container footer-inner">
-            <div>
-                <h2 class="footer-title">Передать кадры на аутсорсинг</h2>
-                <p class="footer-desc">Оставьте заявку на бесплатный экспресс-анализ состояния вашего кадрового учета или расчет стоимости ежемесячного абонентского обслуживания.</p>
-                <div class="contact-phone">+7 (495) 000-00-00</div>
-                <a href="mailto:info@citrus-kdp.ru" class="contact-email">info@citrus-kdp.ru</a>
-                <div class="copyright">© 2026 ООО «Цитрус». Экспертный кадровый аутсорсинг и защита бизнеса.</div>
-            </div>
+        <section id="contact" class="section">
+        <div class="contact">
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Связаться с нами</h2>
             
-            <div>
-                <form class="form-box" action="handler.php?source=audit" method="POST">
-                    <div class="form-group">
-                        <label class="form-label">Ваше имя</label>
-                        <input type="text" class="form-input" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Телефон для связи</label>
-                        <input type="tel" class="form-input" placeholder="+7 (___) ___-__-__" required>
-                    </div>
-                    <button type="submit" class="btn btn-submit">Получить консультацию</button>
-                </form>
-            </div>
+            <form class="form-box" id="contactForm" action="handler.php?source=login_page_footer" method="POST" novalidate>
+                
+                <div class="form-group">
+                    <label class="form-label">Ваше имя</label>
+                    <input type="text" name="username" id="username" class="form-input" minlength="2" required>
+                    <div class="error-message">Имя должно содержать не менее 2 символов.</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Телефон для связи</label>
+                    <input type="tel" name="phone" id="phone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                    <div class="error-message">Пожалуйста, введите корректный номер телефона.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Электронная почта (E-mail)</label>
+                    <input type="email" name="email" id="email" class="form-input" placeholder="example@mail.ru" required>
+                    <div class="error-message">Введите корректный адрес электронной почты.</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Ваш вопрос или описание задачи</label>
+                    <textarea name="message" id="message" class="form-input" placeholder="Опишите кратко вашу задачу..." required></textarea>
+                    <div class="error-message">Пожалуйста, напишите текст вашего обращения.</div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">Получить консультацию</button>
+            </form>
+        </div>
+    </section>
+
+ <footer class="footer">
+        <div class="container footer-inner">
+            <center>
+                <div>
+                    <a href="index.php">
+                        <img src="img/logo.webp" alt="Цитрус" class="logo">
+                    </a>
+                    <p class="footer-desc">Официальный партнер Фирмы «1С». Экспертный аудит и автоматизация.</p>
+                    <div class="copyright">© 2026 ООО «Цитрус». Все права защищены.</div>
+                    <div class="contact-phone">+7 (495) 000-00-00</div>
+                    <a href="mailto:info@citrus-audit.ru" class="contact-email">info@citrus-audit.ru</a>
+                </div>
+            </center>
         </div>
     </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('contactForm');
+            const phoneInput = document.getElementById('phone');
+
+            phoneInput.addEventListener('input', function () {
+                let matrix = "+7 (___) ___-__-__",
+                    i = 0,
+                    def = matrix.replace(/\D/g, ""),
+                    val = this.value.replace(/\D/g, "");
+                
+                if (def.length >= val.length) val = def;
+                
+                this.value = matrix.replace(/./g, function (a) {
+                    return /[_\d]/.test(a) && i < val.length ? val.charAt(i++) : i >= val.length ? "" : a;
+                });
+            });
+
+            form.addEventListener('submit', function (e) {
+                let isValid = true;
+                
+                document.querySelectorAll('.form-input').forEach(input => {
+                    input.classList.remove('invalid');
+                    const errDiv = input.parentElement.querySelector('.error-message');
+                    if (errDiv) errDiv.style.display = 'none';
+                });
+
+                const username = document.getElementById('username');
+                if (username.value.trim().length < 2) {
+                    showError(username);
+                    isValid = false;
+                }
+
+                if (phoneInput.value.length < 18) {
+                    showError(phoneInput);
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+
+            function showError(inputElement) {
+                inputElement.classList.add('invalid');
+                const errorDiv = inputElement.parentElement.querySelector('.error-message');
+                if (errorDiv) {
+                    errorDiv.style.display = 'block';
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
